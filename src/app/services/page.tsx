@@ -9,22 +9,17 @@ import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import { BUSINESS_INFO, LOCATION_PAGES } from "@/data/siteData";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Ambulance Services in Kolkata | ICU, Oxygen & Transfer Enquiries",
+export const metadata: Metadata = createPageMetadata({
+  title: "Ambulance Services in Kolkata | 24/7 Booking & Transport Enquiries",
   description:
-    "Enquire about 24 hour ambulance service in Kolkata, hospital transfers, and vehicle requirements such as ICU or oxygen-equipped transport with Vishal Ambulance Service.",
-  alternates: {
-    canonical: "/services",
-  },
-  openGraph: {
-    title: "Ambulance Services in Kolkata | Vishal Ambulance Service Kolkata",
-    description:
-      "24/7 ambulance booking assistance in Kolkata for urgent dispatch, hospital transfers, and scheduled medical transport.",
-    url: "/services",
-    type: "website",
-  },
-};
+    "Enquire about 24 hour ambulance service in Kolkata, hospital transfers, and scheduled patient transport with Vishal Ambulance Service Kolkata.",
+  path: "/services",
+  openGraphTitle: "Ambulance Services in Kolkata | Vishal Ambulance Service Kolkata",
+  openGraphDescription:
+    "24/7 ambulance booking assistance in Kolkata for urgent dispatch, hospital transfers, and scheduled medical transport.",
+});
 
 export default function ServicesPage() {
   return (

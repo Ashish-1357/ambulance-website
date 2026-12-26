@@ -25,8 +25,8 @@ export default function ServiceAreas() {
               <strong className="text-[#102A43]">
                 {SERVICE_AREAS.primaryBase}
               </strong>
-              . Placeholder locality list below can be customized to your exact
-              coverage zones.
+              . Please call our desk to confirm ambulance availability for your
+              specific pickup and destination locality.
             </p>
           </div>
 

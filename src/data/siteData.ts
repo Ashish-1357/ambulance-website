@@ -1,5 +1,20 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishal-ambulance-website.vercel.app/";
+/*
+ * INTERNAL TODO — UNVERIFIED BUSINESS INFORMATION (DO NOT DISPLAY PLACEHOLDERS PUBLICLY)
+ * Confirm the following details with the business owner before launch:
+ * 1. Verified phone helpline and WhatsApp number (current value is unverified).
+ * 2. Official business email address (leave empty to hide email row publicly).
+ * 3. Verified ambulance types & on-board facilities (e.g., BLS, oxygen, ICU, etc.).
+ * 4. Official pricing / quotation policy and outstation terms.
+ * 5. Verified Kolkata coverage localities / zones.
+ * 6. Verified company history, years of operation, leadership note, and credentials.
+ * 7. Genuine, permissioned customer testimonials / Google Business Profile review link.
+ */
+
+const RAW_SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  "https://vishal-ambulance-website.vercel.app";
+
+export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
 
 export const BUSINESS_INFO = {
   name: "Vishal Ambulance Service Kolkata",
@@ -12,12 +27,12 @@ export const BUSINESS_INFO = {
     postalCode: "700025",
     full: "Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025",
   },
-  // Replace placeholders with verified business contact details before launch
+  // Unverified contact details — confirm with the business owner before launch
   phoneDisplay: "+91 6299 553 329",
-  phoneHref: "tel:+916299 553 329",
-  whatsappNumber: "916299 553 329",
+  phoneHref: "tel:+916299553329",
+  whatsappNumber: "916299553329",
   whatsappDisplay: "+91 6299 553 329",
-  email: "[email@placeholder.com]",
+  email: "",
   operatingHours: "24 Hours / 7 Days a Week",
   googleMapsUrl: "https://maps.app.goo.gl/CDzu3nHymyV6EYBm8?g_st=aw",
   googleMapsEmbedUrl:
@@ -64,7 +79,7 @@ export const SERVICES: ServiceItem[] = [
     id: "emergency-dispatch",
     title: "Emergency Ambulance Dispatch",
     description:
-      "[Placeholder: Add details about urgent ambulance dispatch availability and coordination across Kolkata.]",
+      "Call our 24/7 booking desk to check immediate ambulance availability and coordinate pickup details in Kolkata.",
     iconName: "ambulance",
     tag: "24/7 Assistance",
   },
@@ -72,15 +87,15 @@ export const SERVICES: ServiceItem[] = [
     id: "hospital-transfer",
     title: "Hospital & Patient Transfer",
     description:
-      "[Placeholder: Add details about inter-hospital transfers, discharge transport, and patient shifting support.]",
+      "Enquire with our team regarding patient transfers between hospitals or home discharge transportation. Availability is confirmed directly by phone.",
     iconName: "hospital",
-    tag: "Citywide",
+    tag: "Enquiry Based",
   },
   {
     id: "scheduled-transport",
     title: "Scheduled Medical Transport",
     description:
-      "[Placeholder: Add details about advance bookings for planned hospital visits, check-ups, or appointments.]",
+      "Submit an advance enquiry for planned hospital visits, check-ups, or appointments and confirm timing with our desk.",
     iconName: "calendar",
     tag: "Advance Booking",
   },
@@ -88,7 +103,7 @@ export const SERVICES: ServiceItem[] = [
     id: "outstation-service",
     title: "Outstation Ambulance Support",
     description:
-      "[Placeholder: Add details about long-distance or inter-city ambulance transportation from Kolkata.]",
+      "Long-distance or inter-city ambulance requests can be discussed directly with our team to check current availability.",
     iconName: "mapPin",
     tag: "On Request",
   },
@@ -108,12 +123,12 @@ export const WHY_CHOOSE_ITEMS = [
   {
     title: "Direct Dispatch Communication",
     description:
-      "[Placeholder: Add details about your call-handling process and direct coordination with families.]",
+      "Speak directly with our booking desk by phone or WhatsApp to share pickup landmarks and confirm availability.",
   },
   {
     title: "Transparent Enquiry Process",
     description:
-      "[Placeholder: Add details about your booking confirmation and upfront communication standards.]",
+      "Share your transport requirement upfront so our team can confirm vehicle availability and applicable details before dispatch.",
   },
 ];
 
@@ -122,41 +137,20 @@ export const SERVICE_AREAS = {
   zones: [
     {
       zone: "Bhowanipore & Central-South",
-      areas: [
-        "Bhowanipore",
-        "Hazra",
-        "Kalighat",
-        "Alipore",
-        "Park Street",
-        "[Add Locality]",
-      ],
+      areas: ["Bhowanipore", "Hazra", "Kalighat", "Alipore", "Park Street"],
     },
     {
       zone: "South Kolkata",
-      areas: [
-        "Ballygunge",
-        "Gariahat",
-        "Tollygunge",
-        "Jadavpur",
-        "Behala",
-        "[Add Locality]",
-      ],
+      areas: ["Ballygunge", "Gariahat", "Tollygunge", "Jadavpur", "Behala"],
     },
     {
       zone: "Central, North & East",
-      areas: [
-        "Esplanade",
-        "Sealdah",
-        "Salt Lake",
-        "New Town",
-        "Howrah",
-        "[Add Locality]",
-      ],
+      areas: ["Esplanade", "Sealdah", "Salt Lake", "New Town", "Howrah"],
     },
   ],
 };
 
-export interface ReviewPlaceholder {
+export interface ReviewItem {
   id: string;
   reviewerName: string;
   location: string;
@@ -164,32 +158,8 @@ export interface ReviewPlaceholder {
   quote: string;
 }
 
-export const REVIEW_PLACEHOLDERS: ReviewPlaceholder[] = [
-  {
-    id: "review-1",
-    reviewerName: "[Customer Name Placeholder]",
-    location: "[Locality, Kolkata]",
-    serviceUsed: "[Service Type Placeholder]",
-    quote:
-      "[Placeholder for verified customer testimonial. Replace with real patient or family feedback once collected.]",
-  },
-  {
-    id: "review-2",
-    reviewerName: "[Customer Name Placeholder]",
-    location: "[Locality, Kolkata]",
-    serviceUsed: "[Service Type Placeholder]",
-    quote:
-      "[Placeholder for verified customer testimonial. Replace with real patient or family feedback once collected.]",
-  },
-  {
-    id: "review-3",
-    reviewerName: "[Customer Name Placeholder]",
-    location: "[Locality, Kolkata]",
-    serviceUsed: "[Service Type Placeholder]",
-    quote:
-      "[Placeholder for verified customer testimonial. Replace with real patient or family feedback once collected.]",
-  },
-];
+// Populate only with genuine, owner-verified customer reviews.
+export const VERIFIED_REVIEWS: ReviewItem[] = [];
 
 export interface FAQItem {
   question: string;
@@ -200,7 +170,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "How can I book an ambulance with Vishal Ambulance Service Kolkata?",
     answer:
-      "You can request an ambulance immediately by clicking the Call Now button or by submitting the online booking enquiry form on this page with your pickup location and contact number.",
+      "You can request an ambulance immediately by clicking the Call Now button or by submitting the online booking enquiry form on our Book Ambulance page with your pickup location and contact number.",
   },
   {
     question: "Where is Vishal Ambulance Service Kolkata located?",
@@ -215,11 +185,11 @@ export const FAQS: FAQItem[] = [
   {
     question: "What are the charges or pricing for ambulance transport?",
     answer:
-      "[Placeholder: Add your pricing structure or explain that charges depend on distance, vehicle requirement, and destination — invite callers to request a direct quote.]",
+      "Charges depend on your transport requirement, pickup location, and destination. Please call our booking desk directly to request a quote before confirming.",
   },
   {
     question: "What types of ambulance facilities are available?",
     answer:
-      "[Placeholder: List the verified ambulance types and on-board facilities you provide once confirmed by the business.]",
+      "Available ambulance options and on-board facilities are confirmed directly by our booking desk when you call or submit an enquiry. Please mention any specific requirement upfront so we can advise on current availability.",
   },
 ];

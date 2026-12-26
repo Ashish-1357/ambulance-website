@@ -1,12 +1,11 @@
 import { MessageCircle } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getWhatsAppUrl } from "@/lib/contact";
 
 export default function FloatingWhatsAppButton() {
-  const whatsappUrl = `https://wa.me/${
-    BUSINESS_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppUrl(
     `Hello ${BUSINESS_INFO.name}, I need ambulance booking assistance.`
-  )}`;
+  );
 
   return (
     <a

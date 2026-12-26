@@ -7,22 +7,17 @@ import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import PageHeader from "@/components/PageHeader";
 import BookingSection from "@/components/BookingSection";
 import { BUSINESS_INFO, LOCATION_PAGES } from "@/data/siteData";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Book an Ambulance in Kolkata | 24/7 Enquiry Form & Helpline",
   description:
     "Submit an ambulance booking enquiry online or call Vishal Ambulance Service Kolkata 24/7 for immediate assistance at Harish Mukherjee Road, Bhowanipore, 700025.",
-  alternates: {
-    canonical: "/book-ambulance",
-  },
-  openGraph: {
-    title: "Book an Ambulance in Kolkata | Vishal Ambulance Service Kolkata",
-    description:
-      "Request 24 hour ambulance booking assistance in Kolkata or call our verified helpline immediately for urgent support.",
-    url: "/book-ambulance",
-    type: "website",
-  },
-};
+  path: "/book-ambulance",
+  openGraphTitle: "Book an Ambulance in Kolkata | Vishal Ambulance Service Kolkata",
+  openGraphDescription:
+    "Request 24 hour ambulance booking assistance in Kolkata or call our helpline immediately for urgent support.",
+});
 
 export default function BookAmbulancePage() {
   return (

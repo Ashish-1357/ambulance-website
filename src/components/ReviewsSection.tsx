@@ -1,7 +1,11 @@
 import { MessageSquareQuote } from "lucide-react";
-import { REVIEW_PLACEHOLDERS } from "@/data/siteData";
+import { VERIFIED_REVIEWS } from "@/data/siteData";
 
 export default function ReviewsSection() {
+  if (VERIFIED_REVIEWS.length === 0) {
+    return null;
+  }
+
   return (
     <section
       id="reviews"
@@ -20,16 +24,16 @@ export default function ReviewsSection() {
             Customer Testimonials
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Placeholder cards ready for verified reviews from families and
-            patients in Kolkata.
+            Verified feedback from families and patients we have assisted in
+            Kolkata.
           </p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {REVIEW_PLACEHOLDERS.map((review) => (
+          {VERIFIED_REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="flex flex-col justify-between rounded-2xl border border-dashed border-slate-300 bg-[#F5F7FA]/70 p-6"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F5F7FA]/70 p-6"
             >
               <div>
                 <MessageSquareQuote

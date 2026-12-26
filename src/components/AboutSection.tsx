@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MapPin, Clock, PhoneCall } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
 import EmergencyCallButton from "./EmergencyCallButton";
@@ -84,20 +85,21 @@ export default function AboutSection() {
                 across Kolkata.
               </p>
               <p>
-                [Placeholder: Add your verified business background here —
-                including years of operation, service philosophy, fleet
-                overview, and any verified credentials or partnerships.]
+                Whether you need to check availability for an urgent pickup or
+                coordinate a planned hospital transfer, you can reach our
+                booking desk directly by phone or submit an online enquiry.
               </p>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <EmergencyCallButton label="Call Booking Desk" size="md" />
-              <a
-                href="#booking"
+              <Link
+                href="/book-ambulance"
+                aria-label="Request a callback on the ambulance booking enquiry page"
                 className="inline-flex items-center justify-center rounded-xl border border-[#102A43]/25 bg-white px-5 py-3 text-sm sm:text-base font-semibold text-[#102A43] transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A43] min-h-[44px]"
               >
                 Request Callback
-              </a>
+              </Link>
             </div>
           </div>
         </div>

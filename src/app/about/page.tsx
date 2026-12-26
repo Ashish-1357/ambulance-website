@@ -9,22 +9,16 @@ import AboutSection from "@/components/AboutSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import { BUSINESS_INFO, LOCATION_PAGES } from "@/data/siteData";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Vishal Ambulance Service Kolkata | Bhowanipore 700025",
   description:
     "Learn about Vishal Ambulance Service Kolkata, located at Harish Mukherjee Road, Bhowanipore, Kolkata 700025, providing 24 hour ambulance booking assistance.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About Vishal Ambulance Service Kolkata | Bhowanipore 700025",
-    description:
-      "24/7 ambulance transportation and booking assistance based at Harish Mukherjee Road, Bhowanipore, Kolkata.",
-    url: "/about",
-    type: "website",
-  },
-};
+  path: "/about",
+  openGraphDescription:
+    "24/7 ambulance transportation and booking assistance based at Harish Mukherjee Road, Bhowanipore, Kolkata.",
+});
 
 export default function AboutPage() {
   return (
@@ -58,8 +52,9 @@ export default function AboutPage() {
                   reachable 24 hours a day.
                 </p>
                 <p className="mt-3 text-base leading-relaxed text-slate-600">
-                  [Placeholder: Add verified company history, leadership note,
-                  and confirmed fleet details here.]
+                  We focus on clear communication and direct booking
+                  coordination. Contact our desk anytime to confirm ambulance
+                  availability, route details, or scheduling.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-3">

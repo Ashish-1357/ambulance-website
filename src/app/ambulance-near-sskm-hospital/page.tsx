@@ -13,23 +13,18 @@ import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import PageHeader from "@/components/PageHeader";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getWhatsAppUrl } from "@/lib/contact";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title:
-    "Ambulance Near SSKM Hospital | Bhowanipore, Kolkata 700025",
+export const metadata: Metadata = createPageMetadata({
+  title: "Ambulance Near SSKM Hospital | Bhowanipore, Kolkata 700025",
   description:
     "Need ambulance booking assistance near SSKM Hospital on Harish Mukherjee Road, Bhowanipore, Kolkata 700025? Contact Vishal Ambulance Service Kolkata 24/7.",
-  alternates: {
-    canonical: "/ambulance-near-sskm-hospital",
-  },
-  openGraph: {
-    title: "Ambulance Near SSKM Hospital | Vishal Ambulance Service Kolkata",
-    description:
-      "24/7 ambulance booking assistance on Harish Mukherjee Road, Bhowanipore near SSKM Hospital, Kolkata 700025.",
-    url: "/ambulance-near-sskm-hospital",
-    type: "website",
-  },
-};
+  path: "/ambulance-near-sskm-hospital",
+  openGraphTitle: "Ambulance Near SSKM Hospital | Vishal Ambulance Service Kolkata",
+  openGraphDescription:
+    "24/7 ambulance booking assistance on Harish Mukherjee Road, Bhowanipore near SSKM Hospital, Kolkata 700025.",
+});
 
 const sskmPickupTips = [
   "Specify the exact hospital gate, emergency entrance, or ward/building name along Harish Mukherjee Road or AJC Bose Road.",
@@ -39,11 +34,9 @@ const sskmPickupTips = [
 ];
 
 export default function AmbulanceNearSskmHospitalPage() {
-  const whatsappUrl = `https://wa.me/${
-    BUSINESS_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppUrl(
     `Hello ${BUSINESS_INFO.name}, I need ambulance booking assistance near SSKM Hospital, Bhowanipore.`
-  )}`;
+  );
 
   return (
     <>

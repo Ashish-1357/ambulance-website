@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import StructuredData from "@/components/StructuredData";
-import { SITE_URL, BUSINESS_INFO } from "@/data/siteData";
+import { SITE_URL } from "@/data/siteData";
+import { createPageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -20,36 +21,17 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "24 Hour Ambulance Service in Kolkata | Vishal Ambulance Bhowanipore",
-  description:
-    "24/7 ambulance service in Kolkata from Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore (700025). Reliable ambulance transportation and booking assistance.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
+  ...createPageMetadata({
     title: "24 Hour Ambulance Service in Kolkata | Vishal Ambulance Bhowanipore",
     description:
+      "24/7 ambulance service in Kolkata from Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore (700025). Reliable ambulance transportation and booking assistance.",
+    path: "/",
+    openGraphDescription:
       "Reliable 24/7 ambulance transportation and booking assistance in Kolkata, located at Harish Mukherjee Road, Bhowanipore, 700025.",
-    url: "/",
-    siteName: BUSINESS_INFO.name,
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/images/hero-ambulance.jpg",
-        width: 1200,
-        height: 675,
-        alt: "Vishal Ambulance Service Kolkata emergency vehicle for 24/7 ambulance booking",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "24 Hour Ambulance Service in Kolkata | Vishal Ambulance",
-    description:
+    twitterTitle: "24 Hour Ambulance Service in Kolkata | Vishal Ambulance",
+    twitterDescription:
       "24/7 ambulance transportation and booking assistance in Bhowanipore, Kolkata.",
-    images: ["/images/hero-ambulance.jpg"],
-  },
+  }),
 };
 
 export default function RootLayout({

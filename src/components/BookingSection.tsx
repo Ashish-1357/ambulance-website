@@ -5,15 +5,14 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getWhatsAppUrl } from "@/lib/contact";
 import EmergencyCallButton from "./EmergencyCallButton";
 import GoogleFormEmbed from "./GoogleFormEmbed";
 
 export default function BookingSection() {
-  const whatsappUrl = `https://wa.me/${
-    BUSINESS_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppUrl(
     `Hello ${BUSINESS_INFO.name}, I would like to enquire about booking an ambulance.`
-  )}`;
+  );
 
   return (
     <section

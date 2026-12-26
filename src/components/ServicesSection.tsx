@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Ambulance, Building2, CalendarClock, MapPinned, ArrowRight } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/siteData";
 
@@ -59,8 +60,9 @@ export default function ServicesSection() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-200/80">
-                  <a
-                    href={`book-ambulance`}
+                  <Link
+                    href="/book-ambulance"
+                    aria-label={`Enquire or book ${service.title}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E53935] transition-colors hover:text-[#C62828] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53935] rounded"
                   >
                     <span>Enquire / Book</span>
@@ -68,7 +70,7 @@ export default function ServicesSection() {
                       className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </a>
+                  </Link>
                 </div>
               </article>
             );

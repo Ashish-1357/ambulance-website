@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Cross, MapPin } from "lucide-react";
 import { BUSINESS_INFO, NAV_LINKS } from "@/data/siteData";
 import EmergencyCallButton from "./EmergencyCallButton";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   const handleNavClick = () => {
     setMobileOpen(false);
@@ -40,6 +42,7 @@ export default function Navbar() {
       >
         <Link
           href="/"
+          aria-label={`${BUSINESS_INFO.name} - Home`}
           className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A43] rounded-lg"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E53935] text-white shadow-sm">
@@ -57,16 +60,22 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-sm font-medium text-[#102A43]/80 transition-colors hover:text-[#E53935] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E53935] rounded"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`text-sm font-medium transition-colors hover:text-[#E53935] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E53935] rounded ${
+                    isActive ? "text-[#E53935]" : "text-[#102A43]/80"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Desktop CTA */}
@@ -104,17 +113,25 @@ export default function Navbar() {
           className="border-t border-slate-200 bg-white px-4 pb-6 pt-3 lg:hidden"
         >
           <ul className="space-y-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={handleNavClick}
-                  className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#102A43] hover:bg-[#F5F7FA] hover:text-[#E53935]"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={handleNavClick}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`block rounded-lg px-3 py-2.5 text-base font-medium hover:bg-[#F5F7FA] hover:text-[#E53935] ${
+                      isActive
+                        ? "bg-[#F5F7FA] text-[#E53935]"
+                        : "text-[#102A43]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4">
             <EmergencyCallButton label="Call Now" size="md" className="w-full" />

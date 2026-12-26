@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getPhoneHref } from "@/lib/contact";
 
 interface EmergencyCallButtonProps {
   label?: string;
@@ -22,7 +23,7 @@ export default function EmergencyCallButton({
 
   return (
     <a
-      href={BUSINESS_INFO.phoneHref}
+      href={getPhoneHref()}
       aria-label={`${label} - ${BUSINESS_INFO.phoneDisplay}`}
       className={`inline-flex items-center justify-center rounded-xl bg-[#E53935] text-white font-semibold shadow-md shadow-[#E53935]/20 transition-all duration-200 hover:bg-[#C62828] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53935] active:translate-y-0 ${
         pulse ? "animate-emergency-pulse" : ""

@@ -22,7 +22,7 @@ export default function HomePage() {
         <WhyChooseUs />
         <BookingSection />
         <ServiceAreas />
-        {/* <ReviewsSection /> */}
+        <ReviewsSection />
         <FAQSection />
         <ContactSection />
       </main>

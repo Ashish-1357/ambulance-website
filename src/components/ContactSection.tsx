@@ -85,14 +85,25 @@ export default function ContactSection() {
               <Mail className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 text-base font-bold text-[#102A43]">
-              Email Enquiries
+              Direct Enquiries
             </h3>
-            <p className="mt-1.5 text-sm text-slate-600 break-all">
-              {BUSINESS_INFO.email}
-            </p>
-            <p className="mt-2 text-xs text-slate-500">
-              [Placeholder: Add official business email]
-            </p>
+            {BUSINESS_INFO.email ? (
+              <a
+                href={`mailto:${BUSINESS_INFO.email}`}
+                className="mt-1.5 inline-block text-sm text-slate-600 break-all hover:text-[#E53935]"
+              >
+                {BUSINESS_INFO.email}
+              </a>
+            ) : (
+              <>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Phone &amp; WhatsApp
+                </p>
+                <p className="mt-2 text-xs text-slate-500">
+                  Reach us directly by call or message for faster assistance.
+                </p>
+              </>
+            )}
           </div>
         </div>
 

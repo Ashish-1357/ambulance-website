@@ -14,22 +14,18 @@ import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import PageHeader from "@/components/PageHeader";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getWhatsAppUrl } from "@/lib/contact";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Ambulance Service in Kolkata | 24 Hour Ambulance Kolkata Booking",
   description:
-    "24 hour ambulance service in Kolkata from Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore (700025). Call to confirm ICU, oxygen, or standard transport availability.",
-  alternates: {
-    canonical: "/ambulance-service-kolkata",
-  },
-  openGraph: {
-    title: "Ambulance Service in Kolkata | 24 Hour Ambulance Kolkata",
-    description:
-      "24/7 ambulance transportation and booking assistance in Kolkata from our Bhowanipore dispatch desk.",
-    url: "/ambulance-service-kolkata",
-    type: "website",
-  },
-};
+    "24 hour ambulance service in Kolkata from Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore (700025). Call to confirm ambulance availability and booking details.",
+  path: "/ambulance-service-kolkata",
+  openGraphTitle: "Ambulance Service in Kolkata | 24 Hour Ambulance Kolkata",
+  openGraphDescription:
+    "24/7 ambulance transportation and booking assistance in Kolkata from our Bhowanipore dispatch desk.",
+});
 
 const bookingSteps = [
   {
@@ -50,11 +46,9 @@ const bookingSteps = [
 ];
 
 export default function AmbulanceServiceKolkataPage() {
-  const whatsappUrl = `https://wa.me/${
-    BUSINESS_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppUrl(
     `Hello ${BUSINESS_INFO.name}, I would like to enquire about ambulance availability in Kolkata.`
-  )}`;
+  );
 
   return (
     <>
@@ -88,11 +82,9 @@ export default function AmbulanceServiceKolkataPage() {
                   transportation coordination.
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  If your patient requires specific support such as an ICU
-                  ambulance in Kolkata or an oxygen ambulance in Kolkata, please
-                  mention those requirements when calling so our desk can
-                  confirm current availability before dispatch. [Placeholder:
-                  Confirm and list verified Kolkata zones and vehicle options.]
+                  If your patient has specific transport or equipment
+                  requirements, please mention them when calling so our desk can
+                  confirm what is currently available before dispatch.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">

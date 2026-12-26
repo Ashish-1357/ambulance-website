@@ -15,30 +15,23 @@ import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import LocationMapCard from "@/components/LocationMapCard";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getPhoneHref, getWhatsAppUrl } from "@/lib/contact";
+import { createPageMetadata } from "@/lib/metadata";
 
-
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact & Directions | Vishal Ambulance Service Bhowanipore Kolkata",
   description:
     "Contact Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025. 24 hour ambulance helpline, WhatsApp, and Google Maps directions.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Contact & Directions | Vishal Ambulance Service Kolkata",
-    description:
-      "24/7 helpline, WhatsApp, and verified Google Maps directions to Harish Mukherjee Road, Bhowanipore, Kolkata 700025.",
-    url: "/contact",
-    type: "website",
-  },
-};
+  path: "/contact",
+  openGraphTitle: "Contact & Directions | Vishal Ambulance Service Kolkata",
+  openGraphDescription:
+    "24/7 helpline, WhatsApp, and Google Maps directions to Harish Mukherjee Road, Bhowanipore, Kolkata 700025.",
+});
 
 export default function ContactPage() {
-  const whatsappUrl = `https://wa.me/${
-    BUSINESS_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppUrl(
     `Hello ${BUSINESS_INFO.name}, I need ambulance booking assistance.`
-  )}`;
+  );
 
   return (
     <>
@@ -175,7 +168,7 @@ export default function ContactPage() {
                           Phone Helpline
                         </p>
                         <a
-                          href={BUSINESS_INFO.phoneHref}
+                          href={getPhoneHref()}
                           className="mt-1 inline-block text-sm font-semibold text-[#102A43] hover:text-[#E53935]"
                         >
                           {BUSINESS_INFO.phoneDisplay}
@@ -203,20 +196,25 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    {/* Email */}
-                    <div className="flex items-start gap-3.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#102A43]/10 text-[#102A43]">
-                        <Mail className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                          Email
-                        </p>
-                        <p className="mt-1 text-sm font-medium text-[#102A43] break-all">
-                          {BUSINESS_INFO.email}
-                        </p>
+                    {/* Email (rendered only when an official email is configured) */}
+                    {BUSINESS_INFO.email && (
+                      <div className="flex items-start gap-3.5">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#102A43]/10 text-[#102A43]">
+                          <Mail className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Email
+                          </p>
+                          <a
+                            href={`mailto:${BUSINESS_INFO.email}`}
+                            className="mt-1 inline-block text-sm font-medium text-[#102A43] break-all hover:text-[#E53935]"
+                          >
+                            {BUSINESS_INFO.email}
+                          </a>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               </div>
