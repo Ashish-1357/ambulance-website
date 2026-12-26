@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishalambulanceservice.example.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishal-ambulance-website.vercel.app/";
 
 export const BUSINESS_INFO = {
   name: "Vishal Ambulance Service Kolkata",
@@ -13,10 +13,10 @@ export const BUSINESS_INFO = {
     full: "Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025",
   },
   // Replace placeholders with verified business contact details before launch
-  phoneDisplay: "+91 9971704985",
-  phoneHref: "tel:+919971704985",
-  whatsappNumber: "919971704985",
-  whatsappDisplay: "+91 9971704985",
+  phoneDisplay: "+91 6299 553 329",
+  phoneHref: "tel:+916299 553 329",
+  whatsappNumber: "916299 553 329",
+  whatsappDisplay: "+91 6299 553 329",
   email: "[email@placeholder.com]",
   operatingHours: "24 Hours / 7 Days a Week",
   googleMapsUrl: "https://maps.app.goo.gl/CDzu3nHymyV6EYBm8?g_st=aw",
