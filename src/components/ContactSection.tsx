@@ -1,10 +1,23 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, ExternalLink, ArrowRight } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  MessageCircle,
+  Mail,
+  Clock,
+  ExternalLink,
+  ArrowRight,
+} from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getPhoneHref, getWhatsAppUrl } from "@/lib/contact";
 import EmergencyCallButton from "./EmergencyCallButton";
 import LocationMapCard from "./LocationMapCard";
 
 export default function ContactSection() {
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${BUSINESS_INFO.name}, I need ambulance booking assistance.`
+  );
+
   return (
     <section
       id="contact"
@@ -20,11 +33,11 @@ export default function ContactSection() {
             id="contact-heading"
             className="mt-3 text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl"
           >
-            Reach Vishal Ambulance Service Kolkata
+            Reach {BUSINESS_INFO.name}
           </h2>
           <p className="mt-3 text-base text-slate-600">
             Available 24/7 for ambulance booking enquiries and transportation
-            assistance.
+            assistance in Kolkata.
           </p>
         </div>
 
@@ -36,9 +49,12 @@ export default function ContactSection() {
             <h3 className="mt-4 text-base font-bold text-[#102A43]">
               Phone Helpline
             </h3>
-            <p className="mt-1.5 text-sm font-medium text-slate-600">
+            <a
+              href={getPhoneHref()}
+              className="mt-1.5 inline-block text-sm font-semibold text-slate-700 hover:text-[#E53935]"
+            >
               {BUSINESS_INFO.phoneDisplay}
-            </p>
+            </a>
             <div className="mt-4">
               <EmergencyCallButton label="Call Now" size="sm" />
             </div>
@@ -76,16 +92,20 @@ export default function ContactSection() {
               {BUSINESS_INFO.operatingHours}
             </p>
             <p className="mt-2 text-xs text-slate-500">
-              Day &amp; night booking assistance
+              Serving Kolkata since {BUSINESS_INFO.establishedYear}
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-[#F5F7FA]/60 p-6">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#102A43]/10 text-[#102A43]">
-              <Mail className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#16A34A]/10 text-[#16A34A]">
+              {BUSINESS_INFO.email ? (
+                <Mail className="h-5 w-5 text-[#102A43]" aria-hidden="true" />
+              ) : (
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              )}
             </span>
             <h3 className="mt-4 text-base font-bold text-[#102A43]">
-              Direct Enquiries
+              {BUSINESS_INFO.email ? "Email" : "WhatsApp & Justdial"}
             </h3>
             {BUSINESS_INFO.email ? (
               <a
@@ -95,20 +115,36 @@ export default function ContactSection() {
                 {BUSINESS_INFO.email}
               </a>
             ) : (
-              <>
-                <p className="mt-1.5 text-sm text-slate-600">
-                  Phone &amp; WhatsApp
-                </p>
-                <p className="mt-2 text-xs text-slate-500">
-                  Reach us directly by call or message for faster assistance.
-                </p>
-              </>
+              <div className="mt-1.5 space-y-2">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16A34A] hover:underline"
+                >
+                  <span>WhatsApp Enquiry</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <div>
+                  <a
+                    href={BUSINESS_INFO.justdialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#102A43] hover:underline"
+                  >
+                    <span>
+                      Justdial Profile ({BUSINESS_INFO.rating.value}/5)
+                    </span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             )}
           </div>
         </div>
 
         <div className="mt-10">
-          <LocationMapCard heading="Find Us in Bhowanipore" />
+          <LocationMapCard heading="Find Us Near PG Hospital, Bhawanipur" />
         </div>
 
         <div className="mt-10 text-center">

@@ -1,4 +1,4 @@
-# 🚑 Vishal Ambulance Service | Kolkata
+# 🚑 Vishal Kumar Ambulance Service | Kolkata
 
 <p align="center">
   <strong>A Digital Platform for Emergency Ambulance Services</strong>
@@ -12,7 +12,7 @@
 
 ## 📖 Project Overview
 
-**Vishal Ambulance Service** is a web development project designed to establish a professional online presence for an ambulance service based in Kolkata, West Bengal.
+**Vishal Kumar Ambulance Service** is a web development project designed to establish a professional online presence for an ambulance service based in Kolkata, West Bengal.
 
 The platform focuses on simplifying access to ambulance service information, improving customer communication, and making ambulance booking enquiries more convenient.
 
@@ -220,7 +220,7 @@ http://localhost:3000
 
 ## 👨‍💻 Project Information
 
-**Project Name:** Vishal Ambulance Service – Kolkata
+**Project Name:** Vishal Kumar Ambulance Service – Kolkata
 
 **Category:** Healthcare / Emergency Transportation
 

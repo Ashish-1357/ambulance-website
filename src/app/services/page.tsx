@@ -9,16 +9,17 @@ import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import { BUSINESS_INFO, LOCATION_PAGES } from "@/data/siteData";
+import { getPhoneHref } from "@/lib/contact";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Ambulance Services in Kolkata | 24/7 Booking & Transport Enquiries",
+  title: "Ambulance Services in Kolkata | Trauma, ICU, Ventilator & AC Ambulance",
   description:
-    "Enquire about 24 hour ambulance service in Kolkata, hospital transfers, and scheduled patient transport with Vishal Ambulance Service Kolkata.",
+    "24/7 Trauma, ICU, Ventilator, AC, and Domestic ambulance services in Kolkata from Vishal Kumar Ambulance Service near PG Hospital, Bhawanipur.",
   path: "/services",
-  openGraphTitle: "Ambulance Services in Kolkata | Vishal Ambulance Service Kolkata",
+  openGraphTitle: "Ambulance Services in Kolkata | Vishal Kumar Ambulance Service",
   openGraphDescription:
-    "24/7 ambulance booking assistance in Kolkata for urgent dispatch, hospital transfers, and scheduled medical transport.",
+    "24/7 ambulance booking assistance in Kolkata for trauma, ICU, ventilator, AC, domestic, and scheduled patient transport.",
 });
 
 export default function ServicesPage() {
@@ -45,9 +46,12 @@ export default function ServicesPage() {
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                     Call our 24/7 desk at{" "}
-                    <strong className="text-white">
+                    <a
+                      href={getPhoneHref()}
+                      className="font-bold text-white hover:underline"
+                    >
                       {BUSINESS_INFO.phoneDisplay}
-                    </strong>{" "}
+                    </a>{" "}
                     or submit your pickup and destination details online to
                     confirm ambulance availability.
                   </p>

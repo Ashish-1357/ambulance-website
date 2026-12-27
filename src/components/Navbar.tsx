@@ -53,7 +53,7 @@ export default function Navbar() {
               {BUSINESS_INFO.shortName}
             </span>
             <span className="text-[11px] font-medium text-slate-500 leading-tight">
-              Service Kolkata
+              {BUSINESS_INFO.shortSubtitle}
             </span>
           </div>
         </Link>

@@ -1,10 +1,20 @@
 import Link from "next/link";
-import { Ambulance, Building2, CalendarClock, MapPinned, ArrowRight } from "lucide-react";
+import {
+  Ambulance,
+  HeartPulse,
+  Wind,
+  Snowflake,
+  CalendarClock,
+  MapPinned,
+  ArrowRight,
+} from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/siteData";
 
 const iconMap: Record<ServiceItem["iconName"], typeof Ambulance> = {
   ambulance: Ambulance,
-  hospital: Building2,
+  heartPulse: HeartPulse,
+  wind: Wind,
+  snowflake: Snowflake,
   calendar: CalendarClock,
   mapPin: MapPinned,
 };
@@ -29,11 +39,11 @@ export default function ServicesSection() {
           </h2>
           <p className="mt-4 text-base text-slate-600">
             Choose the transport option you need and submit a quick booking
-            enquiry or call our desk directly.
+            enquiry or call our desk directly to confirm availability.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => {
             const Icon = iconMap[service.iconName];
             return (

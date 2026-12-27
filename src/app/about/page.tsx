@@ -12,12 +12,12 @@ import { BUSINESS_INFO, LOCATION_PAGES } from "@/data/siteData";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About Vishal Ambulance Service Kolkata | Bhowanipore 700025",
+  title: "About Vishal Kumar Ambulance Service | Bhawanipur, Kolkata 700025",
   description:
-    "Learn about Vishal Ambulance Service Kolkata, located at Harish Mukherjee Road, Bhowanipore, Kolkata 700025, providing 24 hour ambulance booking assistance.",
+    "Learn about Vishal Kumar Ambulance Service (Est. 2018), located at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata 700025, providing 24/7 ambulance booking assistance.",
   path: "/about",
   openGraphDescription:
-    "24/7 ambulance transportation and booking assistance based at Harish Mukherjee Road, Bhowanipore, Kolkata.",
+    "Established in 2018 at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata. Open 24 hours for ambulance transportation assistance.",
 });
 
 export default function AboutPage() {
@@ -26,9 +26,9 @@ export default function AboutPage() {
       <Navbar />
       <main id="main-content" className="flex-1 bg-white">
         <PageHeader
-          badge={BUSINESS_INFO.operatingHours}
+          badge={`Est. ${BUSINESS_INFO.establishedYear} • ${BUSINESS_INFO.operatingHours}`}
           title={`About ${BUSINESS_INFO.name}`}
-          description="Our Bhowanipore-based dispatch desk is focused on straightforward, 24/7 ambulance booking assistance for families and patients across Kolkata."
+          description="Our Bhawanipur-based dispatch desk near PG Hospital (SSKM) provides straightforward, 24/7 ambulance booking assistance for families and patients across Kolkata."
         />
 
         <AboutSection />
@@ -40,10 +40,11 @@ export default function AboutPage() {
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <h2 className="text-2xl font-bold tracking-tight text-[#102A43] sm:text-3xl">
-                  Our Base on Harish Mukherjee Road, Bhowanipore
+                  Our Base Near PG Hospital, Harish Mukherjee Road
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  We operate from{" "}
+                  Serving Kolkata since {BUSINESS_INFO.establishedYear}, we
+                  operate from{" "}
                   <strong className="text-[#102A43]">
                     {BUSINESS_INFO.address.full}
                   </strong>
@@ -115,7 +116,6 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
-          
         </section>
       </main>
       <Footer />

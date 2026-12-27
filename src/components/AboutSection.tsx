@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { MapPin, Clock, PhoneCall } from "lucide-react";
+import { MapPin, Clock, PhoneCall, Award } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getPhoneHref } from "@/lib/contact";
 import EmergencyCallButton from "./EmergencyCallButton";
 
 export default function AboutSection() {
@@ -50,15 +51,34 @@ export default function AboutSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
+                  <Award
+                    className="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold text-white">Established</p>
+                    <p className="mt-0.5 text-slate-300">
+                      Since {BUSINESS_INFO.establishedYear} &bull;{" "}
+                      {BUSINESS_INFO.rating.value}/5 (
+                      {BUSINESS_INFO.rating.count} ratings on{" "}
+                      {BUSINESS_INFO.rating.source})
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
                   <PhoneCall
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#E53935]"
                     aria-hidden="true"
                   />
                   <div>
                     <p className="font-semibold text-white">Booking Helpline</p>
-                    <p className="mt-0.5 text-slate-300">
+                    <a
+                      href={getPhoneHref()}
+                      className="mt-0.5 inline-block text-emerald-400 font-semibold hover:underline"
+                    >
                       {BUSINESS_INFO.phoneDisplay}
-                    </p>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -74,20 +94,25 @@ export default function AboutSection() {
               id="about-heading"
               className="mt-3 text-3xl font-bold tracking-tight text-[#102A43] sm:text-4xl"
             >
-              Dedicated Ambulance Assistance in Bhowanipore &amp; Kolkata
+              Trusted Ambulance Assistance Near PG Hospital, Bhawanipur &amp;
+              Kolkata
             </h2>
 
             <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-600">
               <p>
+                Established in{" "}
+                <strong>{BUSINESS_INFO.establishedYear}</strong>,{" "}
                 <strong>{BUSINESS_INFO.name}</strong> operates from{" "}
                 {BUSINESS_INFO.address.full}, providing 24/7 ambulance
                 transportation and booking assistance for patients and families
                 across Kolkata.
               </p>
               <p>
-                Whether you need to check availability for an urgent pickup or
-                coordinate a planned hospital transfer, you can reach our
-                booking desk directly by phone or submit an online enquiry.
+                Listed on Justdial across Trauma, ICU, Ventilator, AC, and
+                Domestic ambulance services, our desk assists both urgent
+                pickups and planned hospital transfers. Call us directly or
+                submit an online enquiry to confirm current availability and
+                details.
               </p>
             </div>
 

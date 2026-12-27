@@ -8,16 +8,18 @@ import PageHeader from "@/components/PageHeader";
 import EmergencyCallButton from "@/components/EmergencyCallButton";
 import LocationMapCard from "@/components/LocationMapCard";
 import { BUSINESS_INFO } from "@/data/siteData";
+import { getPhoneHref } from "@/lib/contact";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Ambulance Service Bhowanipore | Harish Mukherjee Road, Kolkata 700025",
+  title: "Ambulance Service Bhowanipore / Bhawanipur | Near PG Hospital 700025",
   description:
-    "Vishal Ambulance Service Kolkata is located at Harish Mukherjee Road, Bhowanipore, Kolkata 700025. Call 24/7 for ambulance service in Bhowanipore and directions.",
+    "Vishal Kumar Ambulance Service is located at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur (Bhowanipore), Kolkata 700025. Call +91 84602 14521 (24/7).",
   path: "/ambulance-service-bhowanipore",
-  openGraphTitle: "Ambulance Service Bhowanipore | Vishal Ambulance Service Kolkata",
+  openGraphTitle:
+    "Ambulance Service Bhawanipur | Vishal Kumar Ambulance Service",
   openGraphDescription:
-    "24/7 ambulance booking assistance at Harish Mukherjee Road, Bhowanipore, Kolkata 700025.",
+    "24/7 ambulance booking assistance at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata 700025.",
 });
 
 export default function AmbulanceServiceBhowaniporePage() {
@@ -26,9 +28,9 @@ export default function AmbulanceServiceBhowaniporePage() {
       <Navbar />
       <main id="main-content" className="flex-1 bg-white">
         <PageHeader
-          badge="Bhowanipore Base — 700025"
-          title="Ambulance Service in Bhowanipore"
-          description="Located directly on Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025 for 24/7 booking and dispatch assistance."
+          badge="Bhawanipur Base — 700025"
+          title="Ambulance Service in Bhowanipore (Bhawanipur)"
+          description={`Located at ${BUSINESS_INFO.address.full} for 24/7 booking and dispatch assistance.`}
         />
 
         <section className="py-14 sm:py-20">
@@ -41,13 +43,13 @@ export default function AmbulanceServiceBhowaniporePage() {
                     Harish Mukherjee Road Dispatch Point
                   </h2>
                   <p className="mt-4 text-base leading-relaxed text-slate-600">
-                    Our verified office and dispatch base is situated at{" "}
+                    Our office and dispatch base is situated at{" "}
                     <strong className="text-[#102A43]">
                       {BUSINESS_INFO.address.full}
                     </strong>
-                    . Families in Bhowanipore and neighbouring blocks can call
-                    us directly or submit an online enquiry for prompt booking
-                    assistance.
+                    . Families in Bhowanipore (Bhawanipur) and neighbouring
+                    localities can call us directly or submit an online enquiry
+                    for prompt booking assistance.
                   </p>
                 </div>
 
@@ -59,7 +61,7 @@ export default function AmbulanceServiceBhowaniporePage() {
                     />
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        Verified Address
+                        Address
                       </p>
                       <p className="mt-0.5 text-sm font-semibold text-[#102A43]">
                         {BUSINESS_INFO.address.full}
@@ -91,9 +93,12 @@ export default function AmbulanceServiceBhowaniporePage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                         Helpline
                       </p>
-                      <p className="mt-0.5 text-sm font-semibold text-[#102A43]">
+                      <a
+                        href={getPhoneHref()}
+                        className="mt-0.5 inline-block text-sm font-semibold text-[#102A43] hover:text-[#E53935]"
+                      >
                         {BUSINESS_INFO.phoneDisplay}
-                      </p>
+                      </a>
                     </div>
                   </div>
                 </div>

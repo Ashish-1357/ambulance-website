@@ -1,11 +1,5 @@
 import { Navigation, ExternalLink, MapPin } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/siteData";
-import type { Viewport } from "next";
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-};
 
 interface LocationMapCardProps {
   heading?: string;
@@ -13,7 +7,7 @@ interface LocationMapCardProps {
 }
 
 export default function LocationMapCard({
-  heading = "Verified Google Maps Location",
+  heading = "Google Maps Location",
   subtitle = BUSINESS_INFO.address.full,
 }: LocationMapCardProps) {
   return (
@@ -44,21 +38,21 @@ export default function LocationMapCard({
       </div>
 
       {/* Responsive map container tuned for both mobile touchscreens and desktop */}
-      <div className="relative w-full h-[350px] sm:h-[440px] lg:h-[520px] overflow-hidden bg-slate-100">
-  <iframe
-    title="Vishal Ambulance Service Kolkata - Google Maps Location"
-    src={BUSINESS_INFO.googleMapsEmbedUrl}
-    className="absolute inset-0 block h-full w-full border-0"
-    style={{
-      width: "100%",
-      height: "100%",
-      pointerEvents: "auto",
-    }}
-    loading="eager"
-    allowFullScreen
-    referrerPolicy="no-referrer-when-downgrade"
-  />
-</div>
+      <div className="relative h-[350px] w-full overflow-hidden bg-slate-100 sm:h-[440px] lg:h-[520px]">
+        <iframe
+          title={`${BUSINESS_INFO.name} - Google Maps Location`}
+          src={BUSINESS_INFO.googleMapsEmbedUrl}
+          className="absolute inset-0 block h-full w-full border-0"
+          style={{
+            width: "100%",
+            height: "100%",
+            pointerEvents: "auto",
+          }}
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
 
       {/* Mobile-friendly native app fallback bar */}
       <div className="flex flex-col items-start justify-between gap-2 border-t border-slate-200 bg-[#F5F7FA] px-5 py-3 text-xs text-slate-600 sm:flex-row sm:items-center">

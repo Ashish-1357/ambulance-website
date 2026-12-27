@@ -17,13 +17,14 @@ import { getWhatsAppUrl } from "@/lib/contact";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Ambulance Near SSKM Hospital | Bhowanipore, Kolkata 700025",
+  title: "Ambulance Near SSKM / PG Hospital | Bhawanipur, Kolkata 700025",
   description:
-    "Need ambulance booking assistance near SSKM Hospital on Harish Mukherjee Road, Bhowanipore, Kolkata 700025? Contact Vishal Ambulance Service Kolkata 24/7.",
+    "Need ambulance booking assistance near SSKM Hospital (PG Hospital) at PG More, Harish Mukherjee Road, Bhawanipur, Kolkata 700025? Call Vishal Kumar Ambulance Service 24/7.",
   path: "/ambulance-near-sskm-hospital",
-  openGraphTitle: "Ambulance Near SSKM Hospital | Vishal Ambulance Service Kolkata",
+  openGraphTitle:
+    "Ambulance Near SSKM / PG Hospital | Vishal Kumar Ambulance Service",
   openGraphDescription:
-    "24/7 ambulance booking assistance on Harish Mukherjee Road, Bhowanipore near SSKM Hospital, Kolkata 700025.",
+    "24/7 ambulance booking assistance at PG More, Near PG Hospital (SSKM), Harish Mukherjee Road, Bhawanipur, Kolkata 700025.",
 });
 
 const sskmPickupTips = [
@@ -43,9 +44,9 @@ export default function AmbulanceNearSskmHospitalPage() {
       <Navbar />
       <main id="main-content" className="flex-1 bg-white">
         <PageHeader
-          badge="Harish Mukherjee Road Corridor"
-          title="Ambulance Assistance Near SSKM Hospital"
-          description="Vishal Ambulance Service Kolkata is based on Harish Mukherjee Road, Bhowanipore (700025) — providing 24/7 booking assistance for patients and families in the SSKM Hospital area."
+          badge="PG More / Harish Mukherjee Road"
+          title="Ambulance Assistance Near SSKM (PG) Hospital"
+          description="Vishal Kumar Ambulance Service is based at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur (700025) — providing 24/7 booking assistance for patients and families."
         />
 
         <section className="py-14 sm:py-20">
@@ -68,9 +69,8 @@ export default function AmbulanceNearSskmHospitalPage() {
                   availability.
                 </p>
                 <p className="mt-3 text-sm text-slate-500">
-                  Note: Vishal Ambulance Service Kolkata is an independent
-                  ambulance service provider and is not affiliated with SSKM
-                  Hospital.
+                  Note: {BUSINESS_INFO.name} is an independent ambulance service
+                  provider and is not affiliated with SSKM / PG Hospital.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">

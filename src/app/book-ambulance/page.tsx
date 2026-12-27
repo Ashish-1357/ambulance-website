@@ -12,9 +12,9 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Book an Ambulance in Kolkata | 24/7 Enquiry Form & Helpline",
   description:
-    "Submit an ambulance booking enquiry online or call Vishal Ambulance Service Kolkata 24/7 for immediate assistance at Harish Mukherjee Road, Bhowanipore, 700025.",
+    "Submit an ambulance booking enquiry online or call Vishal Kumar Ambulance Service (+91 84602 14521) 24/7 near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata 700025.",
   path: "/book-ambulance",
-  openGraphTitle: "Book an Ambulance in Kolkata | Vishal Ambulance Service Kolkata",
+  openGraphTitle: "Book an Ambulance in Kolkata | Vishal Kumar Ambulance Service",
   openGraphDescription:
     "Request 24 hour ambulance booking assistance in Kolkata or call our helpline immediately for urgent support.",
 });
@@ -27,7 +27,7 @@ export default function BookAmbulancePage() {
         <PageHeader
           badge={BUSINESS_INFO.operatingHours}
           title="Ambulance Booking Enquiry"
-          description="Use the form below for scheduled or non-urgent ambulance enquiries, or call our verified contact number immediately if you need urgent assistance."
+          description="Use the form below for scheduled or non-urgent ambulance enquiries, or call +91 84602 14521 immediately if you need urgent assistance."
         />
 
         <BookingSection />

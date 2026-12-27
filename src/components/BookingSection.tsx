@@ -56,8 +56,9 @@ export default function BookingSection() {
                     Important Emergency Notice
                   </h3>
                   <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#102A43]">
-                    For immediate ambulance assistance, please call our verified
-                    contact number. Do not wait for an online form response.
+                    For immediate ambulance assistance, please call our 24/7
+                    helpline ({BUSINESS_INFO.phoneDisplay}). Do not wait for an
+                    online form response.
                   </p>
                 </div>
               </div>

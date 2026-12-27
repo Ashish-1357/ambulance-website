@@ -1,4 +1,5 @@
 import { BUSINESS_INFO, SITE_URL } from "@/data/siteData";
+import { normalizePhoneNumber } from "@/lib/contact";
 
 export default function StructuredData() {
   const localBusinessSchema = {
@@ -6,9 +7,11 @@ export default function StructuredData() {
     "@type": "LocalBusiness",
     name: BUSINESS_INFO.name,
     url: SITE_URL,
+    telephone: `+${normalizePhoneNumber(BUSINESS_INFO.phoneDisplay)}`,
+    foundingDate: `${BUSINESS_INFO.establishedYear}-01`,
     image: `${SITE_URL}/images/hero-ambulance.jpg`,
     description:
-      "24/7 ambulance transportation and booking assistance in Kolkata, located at Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025.",
+      `24/7 ambulance service in Kolkata serving since ${BUSINESS_INFO.establishedYear} from ${BUSINESS_INFO.address.full}. Trauma, ICU, ventilator, AC, domestic, and online ambulance booking assistance.`,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS_INFO.address.street,
@@ -17,11 +20,17 @@ export default function StructuredData() {
       postalCode: BUSINESS_INFO.address.postalCode,
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: BUSINESS_INFO.geo.latitude,
+      longitude: BUSINESS_INFO.geo.longitude,
+    },
     areaServed: {
       "@type": "City",
       name: "Kolkata",
     },
     hasMap: BUSINESS_INFO.googleMapsUrl,
+    sameAs: [BUSINESS_INFO.justdialUrl, BUSINESS_INFO.googleMapsUrl],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

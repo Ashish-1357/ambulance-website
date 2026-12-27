@@ -22,15 +22,17 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...createPageMetadata({
-    title: "24 Hour Ambulance Service in Kolkata | Vishal Ambulance Bhowanipore",
+    title:
+      "24 Hour Ambulance Service in Kolkata | Vishal Kumar Ambulance Service",
     description:
-      "24/7 ambulance service in Kolkata from Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore (700025). Reliable ambulance transportation and booking assistance.",
+      "24/7 ambulance service in Kolkata from Vishal Kumar Ambulance Service (Est. 2018) at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata 700025. Trauma, ICU, ventilator, AC, and domestic ambulance booking.",
     path: "/",
     openGraphDescription:
-      "Reliable 24/7 ambulance transportation and booking assistance in Kolkata, located at Harish Mukherjee Road, Bhowanipore, 700025.",
-    twitterTitle: "24 Hour Ambulance Service in Kolkata | Vishal Ambulance",
+      "24/7 trauma, ICU, ventilator, AC, and domestic ambulance assistance in Kolkata since 2018. Located near PG Hospital (SSKM), Harish Mukherjee Road, Bhawanipur, 700025.",
+    twitterTitle:
+      "24 Hour Ambulance Service in Kolkata | Vishal Kumar Ambulance Service",
     twitterDescription:
-      "24/7 ambulance transportation and booking assistance in Bhowanipore, Kolkata.",
+      "24/7 ambulance booking assistance near PG Hospital (SSKM), Bhawanipur, Kolkata.",
   }),
 };
 

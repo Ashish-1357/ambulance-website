@@ -5,7 +5,7 @@ export const DEFAULT_OG_IMAGE = {
   url: "/images/hero-ambulance.jpg",
   width: 1344,
   height: 756,
-  alt: "Vishal Ambulance Service Kolkata emergency vehicle for 24/7 ambulance booking",
+  alt: "Vishal Kumar Ambulance Service emergency vehicle for 24/7 ambulance booking in Kolkata",
 } as const;
 
 interface PageMetadataOptions {

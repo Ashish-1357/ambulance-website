@@ -8,6 +8,7 @@ import {
   Mail,
   ArrowLeft,
   CalendarCheck,
+  ExternalLink,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,13 +20,13 @@ import { getPhoneHref, getWhatsAppUrl } from "@/lib/contact";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact & Directions | Vishal Ambulance Service Bhowanipore Kolkata",
+  title: "Contact & Directions | Vishal Kumar Ambulance Service Kolkata",
   description:
-    "Contact Vishal Ambulance Service Kolkata at Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025. 24 hour ambulance helpline, WhatsApp, and Google Maps directions.",
+    "Contact Vishal Kumar Ambulance Service at PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata, West Bengal 700025. Call +91 84602 14521 (24/7).",
   path: "/contact",
-  openGraphTitle: "Contact & Directions | Vishal Ambulance Service Kolkata",
+  openGraphTitle: "Contact & Directions | Vishal Kumar Ambulance Service",
   openGraphDescription:
-    "24/7 helpline, WhatsApp, and Google Maps directions to Harish Mukherjee Road, Bhowanipore, Kolkata 700025.",
+    "24/7 helpline (+91 84602 14521), WhatsApp, Justdial profile, and Google Maps directions to PG More, Near PG Hospital, Harish Mukherjee Road, Bhawanipur, Kolkata 700025.",
 });
 
 export default function ContactPage() {
@@ -192,6 +193,30 @@ export default function ContactPage() {
                           className="mt-1 inline-block text-sm font-semibold text-[#102A43] hover:text-[#16A34A]"
                         >
                           {BUSINESS_INFO.whatsappDisplay}
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Justdial Profile */}
+                    <div className="flex items-start gap-3.5">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                        <ExternalLink className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                          Justdial Listing
+                        </p>
+                        <a
+                          href={BUSINESS_INFO.justdialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#102A43] hover:text-[#E53935]"
+                        >
+                          <span>
+                            {BUSINESS_INFO.rating.value}/5 (
+                            {BUSINESS_INFO.rating.count} ratings)
+                          </span>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       </div>
                     </div>

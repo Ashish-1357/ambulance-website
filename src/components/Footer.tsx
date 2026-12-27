@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Cross, MapPin, Phone } from "lucide-react";
+import { Cross, MapPin, Phone, ExternalLink } from "lucide-react";
 import { BUSINESS_INFO, LOCATION_PAGES } from "@/data/siteData";
+import { getPhoneHref } from "@/lib/contact";
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
                 <Cross className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-lg font-bold text-white">
+                <p className="text-lg font-bold text-white leading-tight">
                   {BUSINESS_INFO.name}
                 </p>
                 <p className="text-xs text-slate-400">
@@ -23,8 +24,9 @@ export default function Footer() {
               </div>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              Reliable ambulance transportation and booking assistance
-              whenever you need help in Kolkata.
+              Serving Kolkata since {BUSINESS_INFO.establishedYear} with 24/7
+              trauma, ICU, ventilator, AC, and domestic ambulance booking
+              assistance.
             </p>
           </div>
 
@@ -90,6 +92,19 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={BUSINESS_INFO.justdialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                >
+                  <span>
+                    Justdial Profile ({BUSINESS_INFO.rating.value}/5)
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -112,7 +127,7 @@ export default function Footer() {
                   aria-hidden="true"
                 />
                 <a
-                  href={BUSINESS_INFO.phoneHref}
+                  href={getPhoneHref()}
                   className="font-semibold text-white hover:underline"
                 >
                   {BUSINESS_INFO.phoneDisplay}
@@ -124,7 +139,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>&copy; 2026 {BUSINESS_INFO.name}. All rights reserved.</p>
-          <p>Harish Mukherjee Road, Bhowanipore, Kolkata, West Bengal, 700025</p>
+          <p>{BUSINESS_INFO.address.full}</p>
         </div>
       </div>
     </footer>
